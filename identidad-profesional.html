@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101b32">
+  <title>Identidad profesional | Abril Sánchez Segundo</title>
+  <link rel="stylesheet" href="estilos-portafolio.css">
+</head>
+<body>
+<header>
+  <nav>
+    <div class="logo">AS | Portafolio profesional</div>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu">☰ Menú</button>
+    <div class="menu" id="menu">
+      <a href="index.html">Sobre mí</a>
+      <a href="personal-social.html">Personal y social</a>
+      <a href="aprendizajes-proyectos.html">Aprendizajes y proyectos</a>
+      <a href="profesional-vocacional.html">Profesional y vocacional</a>
+      <a href="identidad-profesional.html" class="activo">Identidad profesional</a>
+    </div>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-contenido">
+    <div class="etiqueta">05 · Formación e identidad profesional</div>
+    <h1>Identidad profesional</h1>
+    <p>Esta actividad aborda la construcción de mi identidad como futura profesionista en Ingeniería en Informática, destacando la ética, el sentido de pertenencia, la participación responsable y el compromiso de proponer soluciones tecnológicas con valor social y económico.</p>
+  </div>
+</section>
+
+<main>
+  <section class="seccion">
+    <div class="subtitulo">Evidencia académica · 5.º semestre</div>
+    <h2>Identidad profesional, ética y participación universitaria</h2>
+    <p class="descripcion">El documento reúne el análisis de una situación de la comunidad universitaria, la reflexión sobre los principios que orientan la vida académica y profesional, y el compromiso personal para participar de manera respetuosa, ética y constructiva.</p>
+    <div class="recursos">
+      <article class="recurso">
+        <div class="recurso-contenido">
+          <div style="font-size:38px;margin-bottom:8px" aria-hidden="true">📄</div>
+          <span class="categoria">Evidencia · Documento PDF</span>
+          <h4>Identidad profesional</h4>
+          <p>Archivo correspondiente a la actividad de identidad profesional, ética y participación universitaria.</p>
+          <div class="acciones">
+            <a class="boton" href="documentos/identidad_profesional.pdf" target="_blank" rel="noopener">Abrir documento ↗</a>
+            <a class="boton boton-secundario" href="documentos/identidad_profesional.pdf" download>Descargar PDF ↓</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer>© <span id="anio"></span> Abril Sánchez Segundo · Portafolio profesional</footer>
+<script>
+const menuBtn=document.getElementById("menuBtn");
+const menu=document.getElementById("menu");
+menuBtn.addEventListener("click",()=>{
+  const abierto=menu.classList.toggle("abierto");
+  menuBtn.setAttribute("aria-expanded",String(abierto));
+  menuBtn.textContent=abierto?"✕ Cerrar":"☰ Menú";
+});
+document.querySelectorAll(".menu a").forEach(enlace=>{
+  enlace.addEventListener("click",()=>{
+    menu.classList.remove("abierto");
+    menuBtn.setAttribute("aria-expanded","false");
+    menuBtn.textContent="☰ Menú";
+  });
+});
+document.getElementById("anio").textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
